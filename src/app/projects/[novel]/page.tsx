@@ -39,14 +39,14 @@ export default async function NovelPage({
 
         {/* 小说头部 */}
         <div
-          className="w-full rounded-2xl p-8 mb-8 flex items-center gap-6"
+          className="w-full rounded-2xl p-4 mb-8 flex items-center gap-6"
           style={{ background: meta.color }}
         >
-          <div className="text-6xl">📖</div>
+          <div className="w-24 aspect-[2/3] shrink-0 bg-cover rounded-lg" style={{backgroundImage:"url(/novel.webp)"}}/>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <h1 className="text-2xl font-bold font-xingkai">{meta.title}</h1>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-white/20 text-white/70">
+              <h1 className="text-xl font-bold font-xingkai">{meta.title}</h1>
+              <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-white/20 text-white/70">
                 {meta.status}
               </span>
             </div>

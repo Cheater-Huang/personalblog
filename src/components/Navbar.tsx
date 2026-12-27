@@ -1,51 +1,34 @@
 "use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import {usePathname} from "next/navigation";
+import {useRef,useState} from "react";
+import Icon from "./Icon";
 
-export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <>
-      {/* 左上角 Logo */}
-      <div className="fixed top-0 left-0 z-50 px-4 h-14 flex items-center">
-        <Link href="/" className="text-white font-bold text-base tracking-wide font-xingkai drop-shadow-lg">
-          故都灵の赛博小屋
-        </Link>
+type Item = {title:string, href:string, detail:string};
+export default function Navbar({items}:{items:Item[]}) {
+  const path=usePathname();
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [query,setQuery]=useState("");
+  const results=items.filter(i=>(i.title+i.detail).toLowerCase().includes(query.trim().toLowerCase()));
+  return <header className={path==="/"?"landing":""}>
+    <div className="wrap bar">
+      <Link href="/" className="brand" aria-label="故都灵の赛博小屋">
+        <Image src="/avatar.jpg" alt="" width={40} height={40}/><span>故都灵の赛博小屋</span>
+      </Link>
+      <nav>{[["/","首页"],["/blog","随笔"],["/projects","小说"],["/about","致访客"]].map(([href,title])=>
+        <Link key={href} href={href} aria-current={path===href||path.startsWith(href+"/")?"page":undefined}>{title}</Link>)}</nav>
+      <button aria-label="搜索全站" onClick={()=>dialog.current?.showModal()}><Icon name="search"/></button>
+    </div>
+    <dialog ref={dialog} aria-label="搜索全站" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+      <div className="flex gap-4 p-5 items-center"><Icon name="search"/>
+        <input className="flex-1 min-w-0" placeholder="搜索随笔、小说、章节…" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <button aria-label="关闭" onClick={()=>dialog.current?.close()}>✕</button>
       </div>
-
-      {/* 右上角导航 */}
-      <nav className="fixed top-0 right-0 z-50 px-4 h-14 flex items-center">
-        {/* 桌面端菜单 */}
-        <div className="hidden md:flex items-center gap-6">
-          <Link href="/" className="text-white/80 hover:text-white text-sm transition-colors drop-shadow-lg">首页</Link>
-          <Link href="/blog" className="text-white/80 hover:text-white text-sm transition-colors drop-shadow-lg">随笔</Link>
-          <Link href="/projects" className="text-white/80 hover:text-white text-sm transition-colors drop-shadow-lg">小说</Link>
-          <Link href="/about" className="text-white/80 hover:text-white text-sm transition-colors drop-shadow-lg">致访客</Link>
-        </div>
-
-        {/* 手机端汉堡按钮 */}
-        <button
-          className="md:hidden p-2"
-          style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <div style={{ width: '24px', height: '2px', background: 'white' }}></div>
-          <div style={{ width: '24px', height: '2px', background: 'white' }}></div>
-          <div style={{ width: '24px', height: '2px', background: 'white' }}></div>
-        </button>
-      </nav>
-
-      {/* 手机端下拉菜单 */}
-      {menuOpen && (
-        <div className="fixed top-14 left-0 right-0 z-50 bg-black/90 backdrop-blur-md px-6 py-4 flex flex-col gap-4 md:hidden">
-          <Link href="/" className="text-white/80 hover:text-white text-sm" onClick={() => setMenuOpen(false)}>首页</Link>
-          <Link href="/blog" className="text-white/80 hover:text-white text-sm" onClick={() => setMenuOpen(false)}>随笔</Link>
-          <Link href="/projects" className="text-white/80 hover:text-white text-sm" onClick={() => setMenuOpen(false)}>小说</Link>
-          <Link href="/about" className="text-white/80 hover:text-white text-sm" onClick={() => setMenuOpen(false)}>致访客</Link>
-        </div>
-      )}
-    </>
-  );
+      <div className="overflow-auto max-h-[55vh]">
+        {results.map(i=><Link className="block p-4 border-t border-white/10 hover:bg-white/5" key={i.href} href={i.href} onClick={()=>dialog.current?.close()}>{i.title}<small className="block text-slate-400">{i.detail}</small></Link>)}
+        {!results.length&&<p className="p-5">没有找到相关内容，试试其他关键词。</p>}
+      </div>
+    </dialog>
+  </header>
 }

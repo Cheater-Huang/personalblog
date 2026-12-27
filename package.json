@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "deploy": "next build && git add . && git commit -m 'update' && git push"
+    "deploy": "npm run build && git add . && git commit -m 'update' && git push"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
