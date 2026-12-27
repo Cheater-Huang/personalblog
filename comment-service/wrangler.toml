@@ -1,0 +1,8 @@
+name = "gudulingblog-comments"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gudulingblog-comments"
+database_id = "a3925453-c353-4a16-b6e2-a07fb517212c"

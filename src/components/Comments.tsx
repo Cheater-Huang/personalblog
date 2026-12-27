@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+
 
 type Comment = {
   id: string;
@@ -15,41 +15,72 @@ export default function Comments({ page }: { page: string }) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [nickname, setNickname] = useState("");
   const [content, setContent] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
 
-  const loadComments = async () => {
-    setLoading(true);
-    const { data } = await supabase
-      .from("comments")
-      .select("*")
-      .eq("page", page)
-      .order("created_at", { ascending: true });
-    setComments(data ?? []);
-    setLoading(false);
-  };
+  const [revision, refresh] = useState(0);
+  const [loadError, setLoadError] = useState(false);
+  const [notice, setNotice] = useState("");
+  const endpoint = "https://gudulingblog-comments.pages.dev/api/comments?page=" + encodeURIComponent(decodeURIComponent(page));
 
   useEffect(() => {
-    loadComments();
-  }, [page]);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    let active = true;
+    async function read() {
+      try {
+        const res = await fetch(endpoint, { signal: controller.signal, cache: "no-store" });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error();
+        if (active) {
+          setComments(data);
+          setLoadError(false);
+        }
+      } catch {
+        if (active) setLoadError(true);
+      } finally {
+        clearTimeout(timeout);
+        if (active) setLoading(false);
+      }
+    }
+    read();
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [endpoint, revision]);
 
-  const handleSubmit = async () => {
-    if (!content.trim()) return;
-    setSubmitting(true);
-    await supabase.from("comments").insert({
-      page,
-      nickname: nickname.trim() || "匿名用户",
-      content: content.trim(),
-      parent_id: replyTo?.id ?? null,
-    });
-    setContent("");
-    setNickname("");
-    setReplyTo(null);
-    await loadComments();
-    setSubmitting(false);
+  const reload = () => {
+    setLoading(true);
+    refresh(n => n + 1);
   };
 
+  const handleSubmit = async () => {
+    if (submitting || !content.trim()) return;
+    setSubmitting(true);
+    setNotice("");
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ nickname, content, parent_id: replyTo?.id ?? null }),
+      });
+      if (!res.ok || !(await res.json())?.ok) throw new Error();
+      setContent("");
+      setNickname("");
+      setReplyTo(null);
+      setNotice("已发表");
+      reload();
+    } catch {
+      setNotice("未能确认发表结果，输入已保留。请先刷新评论列表再重试。");
+    } finally {
+      setSubmitting(false);
+    }
+  };
   // 只取顶层评论
   const topComments = comments.filter((c) => !c.parent_id);
   // 获取某条评论的回复
@@ -116,7 +147,7 @@ export default function Comments({ page }: { page: string }) {
         <span className="w-1 h-5 rounded-full inline-block" style={{ background: "#6b5c3e" }} />
         评论区
         <span className="text-sm font-normal" style={{ color: "#999" }}>
-          ({comments.length})
+          {!loading && !loadError && "("+comments.length+")"}
         </span>
       </h2>
 
@@ -136,7 +167,7 @@ export default function Comments({ page }: { page: string }) {
           </div>
         )}
 
-        <input
+        <input disabled={submitting} maxLength={40}
           type="text"
           placeholder="昵称（选填，默认匿名用户）"
           value={nickname}
@@ -148,7 +179,7 @@ export default function Comments({ page }: { page: string }) {
             color: "#2c2c2c",
           }}
         />
-        <textarea
+        <textarea disabled={submitting} maxLength={2000}
           placeholder={replyTo ? `回复 ${replyTo.nickname}...` : "写下你的评论..."}
           value={content}
           onChange={(e) => setContent(e.target.value)}
@@ -160,7 +191,7 @@ export default function Comments({ page }: { page: string }) {
             color: "#2c2c2c",
           }}
         />
-        <div className="flex justify-end">
+        <p role="status" className="text-sm">{notice}</p><div className="flex justify-between"><button className="text-sm" disabled={loading} onClick={reload}>刷新评论</button>
           <button
             onClick={handleSubmit}
             disabled={submitting || !content.trim()}
@@ -179,7 +210,7 @@ export default function Comments({ page }: { page: string }) {
       {/* 评论列表 */}
       {loading ? (
         <div className="text-center py-8" style={{ color: "#999" }}>加载中...</div>
-      ) : topComments.length === 0 ? (
+      ) : loadError ? (<p role="alert">评论暂时无法加载。<button className="underline" onClick={reload}>重新加载</button></p>) : topComments.length === 0 ? (
         <div className="text-center py-8 font-xingkai" style={{ color: "#999" }}>
           还没有评论，来说点什么吧 ✨
         </div>
@@ -193,3 +224,4 @@ export default function Comments({ page }: { page: string }) {
     </div>
   );
 }
+
