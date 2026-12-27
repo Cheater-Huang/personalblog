@@ -10,9 +10,7 @@ export default function Home(){
         <h1>故都灵</h1>
         <p>苍山负雪，浮生尽歇</p>
         <div className="social">
-          <a aria-label="GitHub" href="https://github.com/Cheater-Huang"><Icon name="github"/></a>
-          <a aria-label="X" href="https://x.com/huang37861"><Icon name="x"/></a>
-          <a aria-label="邮箱" href="mailto:3395126648@qq.com"><Icon name="mail"/></a>
+          <a href="mailto:3395126648@qq.com"><Icon name="mail"/>3395126648@qq.com</a>
         </div>
       </div>
     </section>
