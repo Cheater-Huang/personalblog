@@ -1,3 +1,4 @@
+import {Start} from "./Reader";
 import Link from "next/link";
 import Image from "next/image";
 import {getAllPosts} from "@/lib/posts";
@@ -23,8 +24,9 @@ export function Books({limit}:{limit?:number}){
         <small><span className="tag">{n.status}</span> 共 {chapters.length} 节</small>
         <h3><Link href={url}>{n.title}</Link></h3>
         <p>{n.description}</p>
-        <div className="actions">{chapters.length>0&&<Link href={url+"/"+chapters[0].slug}>开始阅读 <Icon name="arrow"/></Link>}<Link href={url}>章节目录</Link></div>
+        <div className="actions">{chapters.length>0&&<Start url={url} first={chapters[0].slug}/>}<Link href={url}>章节目录</Link></div>
       </div>
     </div>
   })
 }
+

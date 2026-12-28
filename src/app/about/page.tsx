@@ -63,7 +63,7 @@ export default function AboutPage() {
             <p className="text-sm mb-1">故都灵</p>
             <p className="text-sm">————丙午年五月初八于惠州</p>
           </div>
-           <Comments page="about" />
+           <h2 id="guest" className="mt-10 text-xl text-stone-800 font-xingkai">故人来访</h2><Comments page="about" />
         </div>
 
       </div>

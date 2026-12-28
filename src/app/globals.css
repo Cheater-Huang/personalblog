@@ -105,3 +105,72 @@ main .prose{font-size:17px}
 main .px-8{padding-inline:18px}
 }
 
+:root{--night:#080f1c;--gold:#e9ca91;--ice:var(--gold);--soft:#a3b2c6}
+nav{font:17px var(--serif)}
+nav [aria-current]:after{background:var(--gold);box-shadow:none;height:1px}
+.hero{position:relative;isolation:isolate;height:clamp(470px,36vw,740px);background:linear-gradient(0deg,var(--night),transparent 26%),linear-gradient(90deg,#041027a8,transparent 64%),url(/winter.webp) center/cover}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 20% 40%,#fffa,transparent),radial-gradient(2px 2px at 70% 70%,#fff9,transparent);background-size:173px 149px,283px 207px;mask-image:linear-gradient(transparent,#000 55%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+.snow{animation:fall 16s linear infinite}
+@keyframes fall{to{background-position:173px 298px,0 414px}}
+.moon [aria-live]{animation:appear .36s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}}
+}
+.motto,.west small{display:flex;align-items:center;gap:14px;font:16px var(--serif);letter-spacing:.2em;color:var(--gold)}
+.motto:before,.west small:before{content:"";width:38px;height:1px;background:currentColor}
+.hero h1{font:normal clamp(80px,7vw,120px)/1.25 var(--serif);letter-spacing:.09em;margin:10px 0}
+.hero h1 a{display:inline-block;vertical-align:middle;background:#ab352a;border:1px solid #ffd8bb;color:#ffead0;font:bold 14px/1 var(--serif);letter-spacing:0;padding:3px;border-radius:4px;transform:rotate(-6deg);box-shadow:0 0 0 2px #a43425;text-shadow:none}
+.verse{font:clamp(20px,1.6vw,28px) var(--serif);letter-spacing:.08em}
+.verse button{font:20px Arial;color:var(--gold);padding:6px}
+.social{margin-top:18px}
+.social a{padding:0;background:none;border:none;backdrop-filter:none;color:#cdd9ec;letter-spacing:.04em}
+.social a:hover{color:var(--gold);background:none}
+.front{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin:6px auto 24px}
+.west,.moon,.volume,.guest{border-radius:9px;border:1px solid #e0c28b40}
+.west,.moon,.guest{display:flex;flex-direction:column;justify-content:center;font-family:var(--serif)}
+.west{padding:34px 6%;min-height:285px;background:linear-gradient(90deg,#07121cbb,transparent 80%),url(/west.webp) 78% center/cover;text-shadow:0 1px 6px #000}
+.west small{font-size:14px;letter-spacing:.08em}
+.west h2{font-size:clamp(35px,3vw,50px);letter-spacing:.12em;margin:20px 0 6px}
+.west p{font-size:18px;letter-spacing:.08em;color:#d7e1e6}
+.west span,.moon a,.guest span{display:flex;gap:10px;align-items:center;color:var(--gold)}
+.west span{margin-top:34px}
+.front svg,.guest svg{width:18px;transition:transform .25s}
+.front a:hover svg,.guest:hover svg{transform:translateX(4px)}
+.moon{background:radial-gradient(ellipse at 85% 0,#26354b,transparent 65%),#101b2c;padding:14px 6% 18px;text-align:center;justify-content:space-between;gap:10px}
+.phase,.moon footer,.guest{display:flex;justify-content:space-between;align-items:center}
+.phase button{font:11px Arial;color:var(--soft);flex:1;padding:6px 0}
+.phase i,.phase b{display:block;width:18px;height:18px;border-radius:50%}
+.phase i{margin:0 auto 8px;outline:1px solid #e9ca9155}
+.phase [aria-pressed=true],.phase button:hover{color:var(--gold)}
+.phase [aria-pressed=true] i{box-shadow:0 0 15px #ffdf9788;outline-offset:3px}
+.moon h2{font-size:21px;letter-spacing:.06em;color:var(--gold);margin-bottom:7px}
+.moon p{font-size:17px;line-height:1.75;text-wrap:pretty}
+.moon footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.volume{background:linear-gradient(135deg,#19253a,#101928)}
+.actions a:first-child{background:var(--gold);border-radius:4px}
+.guest{flex-direction:row;padding:19px 22px;font-size:21px;background:linear-gradient(90deg,#0b1328bb,#0b132899),url(/winter.webp) center 60%/cover}
+.guest span{font-size:16px}
+@media(max-width:960px){.front{grid-template-columns:1fr 1fr;gap:16px}.west{background-position:68% center}.moon{padding-inline:4%}}
+@media(max-width:760px){
+.front{grid-template-columns:1fr}
+.hero{height:430px;background-position:74% center}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#020b2099,transparent 87%)}.hero .wrap{text-shadow:0 1px 4px #02091b,0 1px 14px #030b19}.motto{color:#ffe2aa}
+.hero h1{font-size:58px}
+.hero h1 a{font-size:10px}
+.motto{font-size:13px}
+.verse{font-size:clamp(14px,4.3vw,19px);letter-spacing:0}
+.verse button{font-size:16px}
+nav{font-size:15px}
+.west{min-height:235px;background-position:74% center;padding:24px 6%}
+.west span{margin-top:24px}
+.moon p{font-size:16px}
+.moon footer{font-size:13px}
+}
+.reader{display:flex;justify-content:center;align-items:center;gap:10px;color:#765625;padding-top:14px;font-size:14px}
+.reader button{padding:7px 12px;border:1px solid #9c885f66;border-radius:6px}
+.reader button:disabled{opacity:.45}
+.reader div{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:5}
+.night .px-8{background:#152032!important}
+.night :is(h1,.reader,article,article *,div.text-black\/40){color:#d8dfeb!important}
+.night .mt-16{color:#d8dfeb!important}.night a{color:var(--gold)!important}
+main .prose .font-xingkai p{text-indent:0;font-size:.94em}
+

@@ -1,3 +1,4 @@
+import Reader from "@/components/Reader";
 import Link from "next/link";
 import { getPostBySlug, getAllPosts } from "@/lib/posts";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -42,7 +43,7 @@ export default async function PostPage({
           <div className="text-black/40 text-sm mb-3">{meta.date} · {meta.category}</div>
          <h1 className="text-lg md:text-xl font-bold font-xingkai leading-snug text-[#2c2c2c]">
             {meta.title}
-          </h1>
+          </h1><Reader/>
           <p className="text-black/50 mt-3 font-xingkai">{meta.description}</p>
         </div>
 

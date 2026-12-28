@@ -1,3 +1,4 @@
+import Reader from "@/components/Reader";
 import Link from "next/link";
 import { getChapter, getChaptersByNovel, getAllNovels } from "@/lib/novels";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -54,7 +55,7 @@ export default async function ChapterPage({
           <div className="text-black/40 text-sm mb-3">{meta.date}</div>
          <h1 className="text-lg md:text-xl font-bold font-xingkai leading-snug text-[#2c2c2c]">
             {meta.title}
-          </h1>
+          </h1><Reader/>
         </div>
 
         {/* 正文 */}
